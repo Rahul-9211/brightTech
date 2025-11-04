@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$100 in Amenify Cash for a One-Minute Survey on Resident Services</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f4ec;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px;
+            font-size: 18px;
+        }
+        .container {
+            max-width: 700px;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid #2f73ea;
+        }
+        h1 {
+            font-size: 26px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        input[type="email"],
+        input[type="text"],
+        input[type="tel"],
+        textarea {
+            width: calc(100% - 24px);
+            padding: 12px;
+            margin-top: 5px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        input[type="checkbox"],
+        input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        .checkbox-group {
+            margin-bottom: 25px;
+        }
+        .checkbox-group label {
+            font-weight: normal; /* Reduced boldness for selections */
+        }
+        input[type="submit"] {
+            background-color: #2f73ea;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+        input[type="submit"]:hover {
+            background-color: #1e8e87;
+        }
+        .required {
+            color: red;
+        }
+        .terms {
+            font-size: 14px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+<center><h3 id="community_name" style="color: #2f73ea"></h3></center>
+
+           <!-- Image at the very top -->
+      <img src="https://lh3.googleusercontent.com/d/1xy4aIzhwe3pVEgzLH2cHzfFIcIHxGZjV"
+ alt="Survey Image" style="width: 100%; height: auto; margin-bottom: 20px;">
+        <h1>$100 in Amenify Cash for a One-Minute Survey</h1>
+        <p>As a valued resident, we want to ensure our initiatives align with what matters most to you. We’ve partnered with Amenify (our in-home service team) to create a quick survey and would love your participation. As a thank-you, Amenify will gift you $100 in service credits. Download the Amenify App or visit m.amenify.com to enable your free membership!</p>
+
+        <form action="#" method="POST">
+            <!-- Question 1 -->
+            <label for="first_name">#1. What is your first name? <span class="required">*</span></label>
+            <input type="text" id="first_name" name="first_name" placeholder="First Name" required>
+            <!-- Question 2 -->
+            <label for="last_name">#2. What is your last name? <span class="required">*</span></label>
+            <input type="text" id="last_name" name="last_name" placeholder="Last Name" required>
+         
+     <!-- Question 3 -->
+            <div class="checkbox-group">
+    <label>#3. Do you own a pet or plan to get one in the next year? <span class="required">*</span></label>
+    <label><input type="radio" name="pet_ownership" value="Yes" required> Yes</label>
+    <label><input type="radio" name="pet_ownership" value="No" required> No</label>
+            </div>
+            <div class="checkbox-group">
+                <label>#4. Would hired dog walkers be a valuable service for your residency? <span class="required">*</span></label>
+                <label><input type="radio" name="dog_walkers" value="Yes" required> Yes</label>
+                <label><input type="radio" name="dog_walkers" value="No" required> No</label>
+            </div>
+              
+            
+            <label for="property_name">#5. What is the name of your community? <span class="required">*</span></label>
+            <input type="text" id="property_name" name="property_name" placeholder="Community name" required>
+
+            <label for="email">#6. What is your email address? <span class="required">*</span></label>
+            <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+
+            <label for="cell_phone">#7. What is your mobile number so we can text you your $100 code? <span class="required">*</span></label>
+            <input type="tel" id="cell_phone" name="cell_phone" placeholder="Enter your mobile number" required>
+
+            <p class="terms">By clicking "Submit" below, you agree that the Amenify Concierge can send a one-time text and email. Terms of service: https://www.amenify.com/terms-and-privacy. </p>
+
+
+            <input type="submit" value="Submit">
+        </form>
+    </div>
+</body>
+<script>
+	function getQueryParam(name) {
+    	const urlParams = new URLSearchParams(window.location.search);
+    	return urlParams.get(name);
+	}
+	document.addEventListener("DOMContentLoaded", () => {
+    	const communityName = getQueryParam('community_name');
+    	document.getElementById('community_name').textContent = communityName;
+	});
+</script>
+
+</html>

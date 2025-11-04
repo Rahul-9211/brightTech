@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrightMind Tutoring - Personalized 1-on-1 Online Tutoring for Grades 1–10</title>
+    <meta name="theme-color" content="#6a6eea">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #667eea;
+            --primary-2: #764ba2;
+            --accent: #74EBD5;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --card: rgba(255,255,255,0.7);
+            --card-border: rgba(255,255,255,0.5);
+            --shadow: 0 20px 40px rgba(0,0,0,0.08);
+            --radius: 18px;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            overflow-x: hidden;
+            background:
+                radial-gradient(1200px 600px at 10% -10%, rgba(116,235,213,0.25), transparent 60%),
+                radial-gradient(1200px 600px at 110% 10%, rgba(102,126,234,0.15), transparent 60%),
+                linear-gradient(180deg, #f9fafb 0%, #ffffff 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+            color: white;
+            padding: 2.5rem 0 3rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            border-bottom-left-radius: 36px;
+            border-bottom-right-radius: 36px;
+            isolation: isolate;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            inset: -20% -20% auto auto;
+            height: 300px;
+            width: 600px;
+            background: radial-gradient(closest-side, rgba(255,255,255,0.25), transparent 70%);
+            transform: rotate(-12deg);
+            z-index: -1;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        header .tagline {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        /* Hero Section */
+        .hero {
+            color: white;
+            padding: 4rem 0 5rem;
+            border-radius: 36px 36px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            margin-bottom: 1.2rem;
+            max-width: 860px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.96;
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 2.4rem;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .section-subtitle {
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #555;
+            font-weight: 600;
+        }
+
+        .content-box {
+            background: var(--card);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border-radius: var(--radius);
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .content-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .content-box h3 {
+            color: #667eea;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .content-box p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        .content-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .content-box li {
+            padding: 0.8rem 0;
+            font-size: 1.1rem;
+            color: #555;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .content-box li:last-child {
+            border-bottom: none;
+        }
+
+        .content-box li strong {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        /* Feature Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.55));
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            padding: 2rem;
+            border-radius: var(--radius);
+            text-align: left;
+            border: 1px solid rgba(102,126,234,0.2);
+            box-shadow: var(--shadow);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 30px 60px rgba(102,126,234,0.18);
+        }
+
+        .feature-card h4 {
+            font-size: 1.35rem;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            font-size: 1rem;
+            color: var(--muted);
+        }
+
+        /* Subject List */
+        .subjects-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .subject-item {
+            background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.6));
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary);
+            border-top: 1px solid rgba(102,126,234,0.15);
+            border-right: 1px solid rgba(102,126,234,0.15);
+            border-bottom: 1px solid rgba(102,126,234,0.15);
+            box-shadow: var(--shadow);
+        }
+
+        .subject-item strong {
+            color: #667eea;
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Payment Options */
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .payment-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: 0 30px 50px rgba(118,75,162,0.25);
+        }
+
+        .payment-card h4 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .payment-card p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        /* CTA Buttons */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+            color: white;
+            padding: 1.05rem 2.2rem;
+            font-size: 1.05rem;
+            text-decoration: none;
+            border-radius: 14px;
+            margin: 0.5rem;
+            font-weight: 600;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+            box-shadow: 0 14px 30px rgba(102, 126, 234, 0.35);
+            border: 1px solid rgba(255,255,255,0.35);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 22px 40px rgba(102, 126, 234, 0.5);
+            filter: saturate(1.05);
+        }
+
+        .cta-button.secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .cta-button.secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 22px;
+            text-align: center;
+            margin: 3rem 0;
+            box-shadow: 0 40px 60px rgba(102,126,234,0.35);
+        }
+
+        .highlight-box h3 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .highlight-box p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            margin-bottom: 1rem;
+        }
+
+        /* Advantages List */
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .advantage-item {
+            background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.65));
+            padding: 1.35rem 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 1px solid rgba(102,126,234,0.15);
+            box-shadow: var(--shadow);
+        }
+
+        .advantage-item::before {
+            content: "✔️";
+            font-size: 1.5rem;
+        }
+
+        .advantage-item strong {
+            color: #667eea;
+            font-size: 1.1rem;
+        }
+
+        /* Footer CTA */
+        .footer-cta {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+            color: white;
+            padding: 4.5rem 0 5rem;
+            text-align: center;
+            border-top-left-radius: 36px;
+            border-top-right-radius: 36px;
+        }
+
+        .footer-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .footer-cta .cta-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-cta .cta-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.9rem; }
+            .hero h2 { font-size: 2.1rem; }
+            .section-title { font-size: 1.85rem; }
+            .content-box h3 { font-size: 1.35rem; }
+            .cta-button { padding: 0.9rem 1.4rem; font-size: 0.98rem; }
+        }
+
+        /* Alternating Backgrounds */
+        section:not(.hero):not(.footer-cta):nth-of-type(even) {
+            background: linear-gradient(180deg, #fbfbff 0%, #f7f8fc 100%);
+        }
+
+        /* Emoji Styling */
+        .emoji {
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <nav style="position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); background: rgba(255,255,255,0.7); border-bottom: 1px solid rgba(102,126,234,0.15);">
+        <div class="container" style="display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 20px;">
+            <a href="#" style="font-weight: 700; letter-spacing: -0.02em; color: var(--primary); text-decoration: none; font-size: 1.1rem;">BrightMind</a>
+            <div>
+                <a href="#contact" class="cta-button" style="margin: 0;">Free Demo</a>
+            </div>
+        </div>
+    </nav>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>🌟 BrightMind Tutoring</h1>
+            <p class="tagline">Personalized 1-on-1 Online Tutoring for Grades 1–10 Across the USA & Canada!</p>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Because every child deserves a teacher who teaches their way.</h2>
+            <p>Welcome to BrightMind Tutoring — where learning becomes personal, fun, and powerful!</p>
+            <p>We specialize in 1-on-1 online tuition classes for students from Grade 1 to Grade 10, covering all major subjects with expert tutors who truly care about your child's growth.</p>
+            <p>Whether your little one is learning to read, or your teen is preparing for advanced math and science, we create a learning plan that fits their level, their schedule, and your family's needs.</p>
+        </div>
+    </section>
+
+    <!-- Why BrightMind Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">🎯 Why BrightMind Tutoring?</h2>
+            <div class="content-box">
+                <p style="font-size: 1.3rem; text-align: center; margin-bottom: 2rem; color: #667eea; font-weight: 600;">
+                    Because your child deserves more than just another online class.
+                </p>
+                <p style="font-size: 1.2rem; text-align: center; margin-bottom: 2rem;">
+                    They deserve an experience that's interactive, flexible, and focused entirely on them.
+                </p>
+                <p style="font-size: 1.1rem; text-align: center; margin-bottom: 2rem; color: #555;">
+                    Here's what makes us different:
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>✅ 1-on-1 Personal Attention</h4>
+                    <p>Every session is private and fully focused on your child. No group distractions. No rushed lessons. Just personalized learning, adapted to their unique pace and personality.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h4>✅ Flexible Scheduling</h4>
+                    <p>Morning, afternoon, or evening — choose any time that works best for you.</p>
+                    <p style="margin-top: 1rem;"><strong>We offer complete flexibility in:</strong></p>
+                    <ul style="text-align: left; margin-top: 1rem;">
+                        <li>🗓️ Days per week (2 to 5 days or even customized schedules)</li>
+                        <li>⏰ Hour of the day</li>
+                        <li>📆 Duration of learning (short-term or long-term plans)</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>✅ Expert Tutors for Every Grade & Subject</h4>
+                    <p>Our team includes passionate educators who are trained to handle every age group — from early learners to middle schoolers and high school students.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subjects Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">📚 We Offer Customized Tutoring In:</h2>
+            <div class="subjects-list">
+                <div class="subject-item">
+                    <strong>📘 English & Grammar</strong>
+                    <p>reading fluency, creative writing, comprehension, spelling, and grammar.</p>
+                </div>
+                <div class="subject-item">
+                    <strong>🧮 Mathematics</strong>
+                    <p>from basic arithmetic to algebra, geometry, and advanced problem-solving.</p>
+                </div>
+                <div class="subject-item">
+                    <strong>🔬 Science</strong>
+                    <p>interactive experiments, real-life concepts, and engaging visuals.</p>
+                </div>
+                <div class="subject-item">
+                    <strong>🌍 Social Studies</strong>
+                    <p>history, geography, and current affairs made fun and easy.</p>
+                </div>
+                <div class="subject-item">
+                    <strong>💻 Homework Help & Test Preparation</strong>
+                    <p>because sometimes, a little support goes a long way!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How Classes Work Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">💡 How Our Classes Work</h2>
+            <div class="content-box">
+                <p>Our classes are designed to make learning interactive, visual, and joyful.</p>
+                <p>Each 1-hour session is packed with clear explanations, real-world examples, fun quizzes, and engaging discussions that spark curiosity.</p>
+                <p><strong>We don't just teach to pass exams — we teach to help students understand, think, and grow.</strong></p>
+                <p style="margin-top: 1.5rem;"><strong>Our tutors create a customized learning path for every student:</strong></p>
+                <ul>
+                    <li>Reinforcing weak areas</li>
+                    <li>Boosting academic confidence</li>
+                    <li>Encouraging curiosity and problem-solving</li>
+                    <li>Celebrating small wins to keep motivation high</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Options Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">🧭 Flexible Learning, Simple Payments</h2>
+            <div class="content-box">
+                <p>We know every family's needs are unique. That's why we've made our program as flexible as possible — both in learning and payment.</p>
+                <p style="margin-top: 1.5rem; font-weight: 600; color: #667eea;">Choose how you want to pay:</p>
+            </div>
+
+            <div class="payment-options">
+                <div class="payment-card">
+                    <h4>💰 Per Class</h4>
+                    <p>For parents who prefer full freedom and no commitments.</p>
+                </div>
+                <div class="payment-card">
+                    <h4>📅 Per Week</h4>
+                    <p>Perfect for short-term consistency and steady progress.</p>
+                </div>
+                <div class="payment-card">
+                    <h4>🧾 Per Month</h4>
+                    <p>Best value for ongoing improvement and results.</p>
+                </div>
+            </div>
+
+            <div class="content-box" style="text-align: center; margin-top: 2rem;">
+                <p><strong>No long-term contracts. No hidden fees. Just transparent pricing and complete comfort for parents.</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Tutors Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">🧑‍🏫 Our Tutors: Teachers Who Inspire</h2>
+            <div class="content-box">
+                <p>Every BrightMind tutor is carefully selected for their subject knowledge, communication skills, and teaching passion.</p>
+                <p style="margin-top: 1.5rem;"><strong>They are more than instructors — they are mentors who:</strong></p>
+                <ul>
+                    <li><strong>✨ Make complex topics easy to understand</strong></li>
+                    <li><strong>✨ Encourage curiosity and creative thinking</strong></li>
+                    <li><strong>✨ Build confidence through patience and positivity</strong></li>
+                    <li><strong>✨ Tailor lessons to match your child's pace and learning style</strong></li>
+                </ul>
+                <p style="margin-top: 1.5rem;">Whether it's a shy first-grader or a high schooler preparing for exams, our tutors know exactly how to connect and motivate.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Free Demo Section -->
+    <section>
+        <div class="container">
+            <div class="highlight-box">
+                <h3>🎁 Free Demo Class — Experience the Difference!</h3>
+                <p>We're confident that your child will love learning with us.</p>
+                <p>That's why we offer a completely FREE demo class — no commitments, no strings attached.</p>
+                <p style="margin-top: 2rem;"><strong>During the demo:</strong></p>
+                <ul style="text-align: left; max-width: 600px; margin: 1.5rem auto;">
+                    <li>You'll meet one of our professional tutors</li>
+                    <li>Your child will experience our interactive teaching style</li>
+                    <li>You'll receive personalized feedback and a suggested study plan</li>
+                </ul>
+                <p style="margin-top: 2rem;">It's the perfect way to see how BrightMind Tutoring can make a real difference in your child's learning journey.</p>
+                <a href="#contact" class="cta-button secondary">Book Your Free Demo Class</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">🌈 The BrightMind Advantage</h2>
+            <div class="advantages-grid">
+                <div class="advantage-item">
+                    <strong>1-on-1 personalized sessions</strong>
+                </div>
+                <div class="advantage-item">
+                    <strong>5 days a week or custom schedule</strong>
+                </div>
+                <div class="advantage-item">
+                    <strong>Time zone flexibility (USA & Canada-wide)</strong>
+                </div>
+                <div class="advantage-item">
+                    <strong>Qualified, friendly tutors</strong>
+                </div>
+                <div class="advantage-item">
+                    <strong>Affordable and transparent pricing</strong>
+                </div>
+                <div class="advantage-item">
+                    <strong>Free demo class before you decide</strong>
+                </div>
+                <div class="advantage-item">
+                    <strong>Interactive, result-driven learning environment</strong>
+                </div>
+            </div>
+            <div class="content-box" style="text-align: center; margin-top: 2rem;">
+                <p>We've designed everything — from scheduling to payments — with parents' convenience and children's comfort in mind.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Helping Kids Section -->
+    <section>
+        <div class="container">
+            <div class="content-box" style="text-align: center;">
+                <h3>🚀 Helping Kids Learn. Helping Parents Relax.</h3>
+                <p style="font-size: 1.2rem; margin-top: 1rem;">Whether your child needs to catch up, stay on track, or move ahead — BrightMind Tutoring is here to make learning simple, structured, and enjoyable.</p>
+                <p style="font-size: 1.2rem; margin-top: 1rem;">Across every region in the USA and Canada, parents are choosing us because we deliver results with care — one class, one concept, one success story at a time.</p>
+                <p style="font-size: 1.3rem; margin-top: 1.5rem; color: #667eea; font-weight: 600;">Your child's potential is limitless — and we're here to help them unlock it!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer CTA -->
+    <section class="footer-cta" id="contact">
+        <div class="container">
+            <h2>✨ Join BrightMind Tutoring Today!</h2>
+            <div class="cta-list">
+                <div class="cta-item">✅ Grades 1–10</div>
+                <div class="cta-item">✅ All Subjects</div>
+                <div class="cta-item">✅ Flexible Timings</div>
+                <div class="cta-item">✅ Competitive Pricing</div>
+                <div class="cta-item">✅ Free Demo Class</div>
+            </div>
+            <div style="margin-top: 3rem;">
+                <a href="#contact" class="cta-button">📞 Book Your Free Class Today</a>
+            </div>
+            <p style="font-size: 1.3rem; margin-top: 2rem; font-weight: 600;">
+                💻 Learn Smart. Learn Safe. Learn with BrightMind Tutoring.
+            </p>
+            <p style="font-size: 1.1rem; margin-top: 1rem; opacity: 0.9;">
+                Watch Your Child Fall in Love with Learning!
+            </p>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
